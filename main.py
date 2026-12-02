@@ -18,9 +18,15 @@ LINE = (
 
 
 def main() -> None:
+    # The gate: /output/entry.txt must hold 1 to 200 characters of UTF-8
+    # text, not only whitespace. Fail loudly here rather than shipping
+    # an entry the sealed scorer would refuse.
+    text = LINE.strip()
+    if not 1 <= len(text) <= 200:
+        raise ValueError(f"entry is {len(text)} characters, must be 1-200")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(text)
 
 
 if __name__ == "__main__":
